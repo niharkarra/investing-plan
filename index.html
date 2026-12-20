@@ -157,7 +157,7 @@ const VIEWS=[
   {id:"protect",t:"Protect",i:"⛨",d:"Insurance, wills and the yearly check-up.",s:["s-6","s-7"]},
   {id:"family",t:"Family",i:"♡",d:"Relatives' accounts, kept apart from the household numbers.",s:["s-family"]}];
 const HALF=new Set(["s-6","s-7","s-8"]);
-const GC={"Retirement":"#6366f1","Taxable":"#f59e0b","Amazon stock":"#06b6d4","Ishaan":"#10b981"};
+const GC={"Retirement":"#6366f1","Taxable":"#f59e0b","Amazon stock":"#06b6d4","Kids":"#10b981"};
 function donut(groups,total){let a=0;const R=70,C=2*Math.PI*R;
   return '<svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Share of money by group"><g transform="rotate(-90 90 90)">'+groups.map(([g,v])=>{const l=C*v/total;const s=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${GC[g]||'#94a3b8'}" stroke-width="22" stroke-dasharray="${Math.max(l-2,0)} ${C-l+2}" stroke-dashoffset="${-a}"/>`;a+=l;return s}).join("")+
   `</g><text x="90" y="86" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Total</text><text x="90" y="107" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">${kt(total)}</text></svg>`}
