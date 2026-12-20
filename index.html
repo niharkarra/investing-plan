@@ -311,7 +311,7 @@ function metrics(id,el){if(!V)return[];const a=V.accounts,tot=a.reduce((s,x)=>s+
 const k2=v=>(v<0?"-":"")+"$"+(Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+"k":Math.abs(v));
 function banner(v,el){const g=GRAD[v.id]||GRAD.more;const m=metrics(v.id,el);if(!m.length)return null;const b=document.createElement("div");b.className="vban";
   b.style.cssText=`--g1:${g[0]};--g2:${g[1]};--g3:${g[2]}`;b.innerHTML=`<div class="row">${m.map(([l,val,c])=>`<div class="m"><div class="l">${l}</div><div class="v ${c||""}">${val}</div></div>`).join("")}</div>`;return b}
-const BRANDS=[[/fidelity/i,"F","#368727"],[/robinhood/i,"RH","#ccff00","#111"],[/schwab/i,"CS","#00a0df"],[/webull/i,"WB","#1a5cff"],[/my529|529/i,"529","#f26b21"],[/amazon|rsu/i,"a","#ff9900","#111"],[/trump/i,"TA","#b22234"]];
+const BRANDS=[[/fidelity/i,"F","#368727"],[/roth ira|401\(k\)/i,"F","#368727"],[/robinhood/i,"RH","#ccff00","#111"],[/schwab/i,"CS","#00a0df"],[/webull/i,"WB","#1a5cff"],[/my529|529/i,"529","#f26b21"],[/amazon|rsu/i,"a","#ff9900","#111"],[/trump/i,"TA","#b22234"]];
 const PCOL=["#6366f1","#ec4899","#10b981","#f59e0b","#06b6d4"];
 function accountCards(sec){const t=sec.querySelector("table");if(!t)return;const rows=[...t.querySelectorAll("tr")].filter(r=>r.querySelectorAll("td").length>=5);if(!rows.length)return;
   const num=s=>parseFloat(((s||"").match(/[\d,]+(\.\d+)?/)||["0"])[0].replace(/,/g,""))||0;
