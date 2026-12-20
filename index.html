@@ -2,111 +2,227 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#4f6ef7">
-<title>Investing Plan</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<meta name="theme-color" content="#0b1020">
+<title>Karra Wealth</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='22' width='100' height='100' fill='%236366f1'/><path d='M22 66 42 46 56 58 78 32' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <style>
-:root{--bg:#eef1f7;--card:#fff;--card2:#f7f8fc;--text:#1a2133;--mute:#69728a;--line:#e3e7ef;
-  --red:#e5484d;--amber:#e38a17;--green:#2e9e5b;--blue:#4f6ef7;--violet:#8b5cf6;--teal:#14a3a3;--pink:#e2557f;--indigo:#4338ca;
-  --shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.06);--shadow-h:0 2px 4px rgba(20,30,60,.06),0 12px 30px rgba(20,30,60,.10);--r:14px}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#191e30;--card2:#1f2539;--text:#e8ebf5;--mute:#9aa3bd;--line:#2a3150;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);--shadow-h:0 2px 4px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;
-  background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--blue) 14%,transparent),transparent),
-  radial-gradient(900px 500px at 100% 0%,color-mix(in srgb,var(--violet) 12%,transparent),transparent),var(--bg);background-attachment:fixed}
-header{position:sticky;top:0;z-index:10;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:20px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-h1 .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;background:linear-gradient(135deg,var(--blue),var(--violet))}
-nav.jump{display:flex;gap:6px;flex-wrap:wrap;flex:1}
-nav.jump a{font-size:12.5px;text-decoration:none;color:var(--text);padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);transition:.15s}
-nav.jump a:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
-.tools{display:flex;align-items:center;gap:6px}
-button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:var(--shadow)}
-button:hover{border-color:var(--blue)}
-#st{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
-#st:not(:empty)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
-.wrap{max-width:1180px;margin:0 auto;padding:6px 20px 48px}
-.sub{color:var(--mute);font-size:13px;margin:14px 2px 0}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 4px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
-.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent,var(--blue))}
-.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
-.stat .v{font-size:24px;font-weight:750;margin-top:2px;letter-spacing:-.01em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px;align-items:start}
-section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);position:relative;scroll-margin-top:80px;transition:box-shadow .2s;min-width:0}
-section:hover{box-shadow:var(--shadow-h)}
-section::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--accent,var(--blue))}
-section.full{grid-column:1/-1}
-#s-6,#s-7,#s-8{grid-column:auto}
-h2{margin:2px 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
-h2 .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--accent,var(--blue)) 15%,transparent)}
-.a-red{--accent:var(--red)}.a-blue{--accent:var(--blue)}.a-amber{--accent:var(--amber)}.a-violet{--accent:var(--violet)}
-.a-teal{--accent:var(--teal)}.a-pink{--accent:var(--pink)}.a-green{--accent:var(--green)}.a-indigo{--accent:var(--indigo)}
-.tw{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
+:root{--bg:#f5f6fa;--panel:#fff;--panel-2:#f8f9fc;--ink:#0f172a;--mute:#64748b;--line:#e6e8ef;--brand:#6366f1;--brand-2:#06b6d4;
+  --up:#10b981;--down:#ef4444;--warn:#f59e0b;--side:#0b1020;--side-ink:#cbd5e1;--r:16px;
+  --sh:0 1px 2px rgb(15 23 42/.04),0 4px 16px rgb(15 23 42/.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0e1a;--panel:#121829;--panel-2:#172036;--ink:#e5e9f2;--mute:#8b96ad;--line:#232c42;--side:#070a13;--sh:0 1px 2px rgb(0 0 0/.3),0 8px 24px rgb(0 0 0/.35)}}
+*{box-sizing:border-box}html{font-size:15px}
+body{margin:0;font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:244px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--side-ink);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;overflow:hidden}
+aside::before{content:"";position:absolute;width:300px;height:300px;left:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,#6366f155,transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:750;font-size:1.05rem;color:#fff;letter-spacing:-.01em;position:relative}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 18px #6366f166}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:#94a3b8}
+nav{display:flex;flex-direction:column;gap:3px;position:relative}
+nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--side-ink);text-decoration:none;font-weight:550;font-size:.9rem;transition:background .15s,color .15s}
+nav a .i{width:22px;text-align:center;font-size:1rem}
+nav a:hover{background:#ffffff0f;color:#fff}
+nav a.on{background:linear-gradient(90deg,#6366f133,#06b6d41a);color:#fff;box-shadow:inset 3px 0 0 var(--brand-2)}
+.side-foot{margin-top:auto;font-size:.75rem;color:#64748b;padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.side-foot button{font:inherit;font-size:.8rem;font-weight:600;color:#e2e8f0;background:#ffffff12;border:1px solid #ffffff22;border-radius:9px;padding:7px 10px;cursor:pointer}
+.side-foot button:hover{background:#ffffff1f}
+#st{display:inline-flex;align-items:center;gap:6px}#st:not(:empty)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px #10b98133}
+main{padding:26px 30px 60px;min-width:0;max-width:1320px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.top p{margin:3px 0 0;color:var(--mute);font-size:.86rem;max-width:760px}
+.view{display:none}.view.on{display:block;animation:in .25s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;min-width:0;position:relative;overflow:hidden}
+.card h3{margin:0 0 12px;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}
+.nw{grid-column:span 12;color:#fff;border:0;background:linear-gradient(120deg,#1e1b4b 0%,#4338ca 45%,#0891b2 100%);padding:24px 26px}
+.nw::after{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#22d3ee55,transparent 70%);pointer-events:none}
+.nw h3{color:#c7d2fe}
+.nw .big{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.nw .note{color:#c7d2fe;font-size:.85rem;margin-top:6px}
+.stack{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:18px 0 10px;background:#ffffff22}
+.stack span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:#e0e7ff}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.legend b{color:#fff;margin-left:4px}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.flag{font-size:.78rem;font-weight:650;padding:5px 11px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff30}
+.flag.r{background:#ef444433;border-color:#fca5a555}
+.tile .v{font-size:1.5rem;font-weight:780;letter-spacing:-.02em}
+.tile .s{color:var(--mute);font-size:.8rem}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--brand))}
+.donut-wrap{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}
+.alist{display:flex;flex-direction:column;gap:6px;font-size:.84rem}
+.alist div{display:grid;grid-template-columns:10px 1fr auto;gap:9px;align-items:center}
+.alist i{width:10px;height:10px;border-radius:3px}
+.alist small{color:var(--mute)}
+.alist b{font-variant-numeric:tabular-nums}
+.div{display:flex;flex-direction:column;gap:9px}
+.drow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:.84rem}
+.dtrack{position:relative;height:16px;background:var(--panel-2);border-radius:6px}
+.dtrack::after{content:"";position:absolute;left:var(--z);top:-3px;bottom:-3px;width:1px;background:var(--mute);opacity:.5}
+.dbar{position:absolute;top:0;bottom:0;border-radius:5px}
+.dv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;font-weight:700}
+.debt{margin-bottom:14px}
+.debt .row{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:6px}
+.prog{height:10px;border-radius:999px;background:var(--panel-2);overflow:hidden}
+.prog span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:51px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:40px 1fr;gap:26px;padding:6px 0;font-size:.86rem;position:relative}
+.tl li::after{content:"";position:absolute;left:47px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--brand)}
+.tl li.soon::after{background:var(--down);border-color:var(--down);box-shadow:0 0 0 4px #ef444422}
+.tl .dt{font-weight:750;font-size:.7rem;text-transform:uppercase;color:var(--mute);line-height:1.1;text-align:right;padding-top:2px}
+.tl .dt b{display:block;font-size:1.05rem;color:var(--ink)}
+.mix{display:flex;flex-direction:column;gap:10px}
+.mix .lab{font-size:.8rem;color:var(--mute);margin-bottom:4px}
+.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;min-width:0;grid-column:1/-1}
+section.half{grid-column:auto}
+section h2{margin:0 0 10px;font-size:1.02rem;display:flex;align-items:center;gap:10px}
+section h2 .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--panel-2)}
+.tw{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
 th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td,tr:last-child th{border-bottom:0}
-th{background:var(--card2);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
-tr:last-child th{text-transform:none;font-size:13.5px;color:var(--text)}
-tbody tr:hover td{background:color-mix(in srgb,var(--accent,var(--blue)) 5%,transparent)}
+th{background:var(--panel-2);font-weight:650;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+tr:last-child th{text-transform:none;font-size:.85rem;color:var(--ink)}
+tbody tr:hover td{background:var(--panel-2)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
-.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber);font-weight:600;white-space:nowrap}
-.muted{color:var(--mute);font-size:12.5px}
-.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:8px 0 4px;box-shadow:inset 0 0 0 1px var(--line)}
-.bar span{display:block;height:100%}
-ol,ul{padding-left:20px;margin:6px 0}li{margin:6px 0}
-.empty{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:20px;text-align:center;box-shadow:var(--shadow)}
-@media(max-width:640px){header{padding:10px 14px}.wrap{padding:4px 12px 40px}nav.jump{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}}
+.bad{color:var(--down);font-weight:650}.good{color:var(--up);font-weight:650}
+.tag{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:999px;background:#f59e0b22;color:#b45309;font-weight:650;white-space:nowrap}
+@media(prefers-color-scheme:dark){.tag{color:#fbbf24}}
+.muted{color:var(--mute);font-size:.82rem}.sub,.summary{display:none}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:6px 0 4px}.bar span{display:block;height:100%}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:5px 0}p{margin:8px 0}
+.empty{padding:40px;text-align:center}
+.mtools{display:none;gap:8px}.mtools button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 10px}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;inset:auto 0 0 0;height:auto;z-index:30;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0;border-top:1px solid #ffffff14}
+  aside::before,.brand,.side-foot{display:none}
+  nav{flex-direction:row;justify-content:space-around;width:100%;gap:0}
+  nav a{flex-direction:column;gap:2px;font-size:.62rem;padding:6px 2px;flex:1;text-align:center;justify-content:center}
+  nav a.on{box-shadow:inset 0 2px 0 var(--brand-2)}
+  main{padding:18px 14px 96px}
+  .c7,.c5,.c4{grid-column:span 12}
+  .nw .big{font-size:2rem}
+  .donut-wrap{grid-template-columns:1fr;justify-items:center}
+  .drow{grid-template-columns:110px 1fr 62px}
+  .sections{grid-template-columns:1fr}
+  .mtools{display:flex}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1><span class="logo">📈</span>Investing Plan</h1>
-  <nav class="jump" id="nav"></nav>
-  <div class="tools"><span id="st"></span><button id="refresh">Refresh</button><button id="sync">Sync</button></div>
-</header>
-<div class="wrap" id="out"><div class="empty">Loading&hellip;</div></div>
+<div class="app">
+<aside>
+  <div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span><div>Karra Wealth<small>Household plan</small></div></div>
+  <nav id="nav"></nav>
+  <div class="side-foot"><span id="st"></span><button id="refresh">↻ Refresh</button><button id="sync">🔑 Sync token</button><span>Not financial advice.</span></div>
+</aside>
+<main>
+  <div class="top"><div><h1 id="title">Overview</h1><p id="desc"></p></div><div class="mtools"><button id="refresh2">↻</button><button id="sync2">🔑</button></div></div>
+  <div id="out"><div class="card empty">Loading&hellip;</div></div>
+</main>
+</div>
 <script>
-// Public page, no data. Loads investing.json from a PRIVATE repo with the token the
-// task tracker already saved on this site (localStorage "tasks-bills-sync", read only),
-// or with one entered through Sync (kept under "investing-sync").
+// Public page with no data. investing.json lives in a PRIVATE repo and is read with the token
+// the task tracker saved on this site (localStorage "tasks-bills-sync", read only), or one
+// entered through Sync (kept under "investing-sync").
 const OWN="investing-sync",TT="tasks-bills-sync",FILE="investing.json";
 const $=s=>document.querySelector(s);
 const cfg=()=>JSON.parse(localStorage.getItem(OWN)||"null")||JSON.parse(localStorage.getItem(TT)||"null");
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd=(v,s)=>(v<0?"-":(s&&v>0?"+":""))+"$"+Math.abs(Math.round(v)).toLocaleString("en-US");
+const kf=v=>(v<0?"-":"+")+"$"+(Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+"k":Math.abs(v));
+const kt=v=>"$"+(v>=1000?Math.round(v/1000)+"k":v);
 function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html");
   d.querySelectorAll("script,iframe,object,embed,link,meta,style").forEach(e=>e.remove());
   d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));
-  return d.body.firstChild.innerHTML}
-function decorate(){
-  document.querySelectorAll("#out table").forEach(t=>{const w=document.createElement("div");w.className="tw";t.replaceWith(w);w.appendChild(t)});
-  $("#nav").innerHTML=[...document.querySelectorAll("#out section")].map(s=>{const h=s.querySelector("h2");
-    const t=[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains("ic"))).map(n=>n.textContent).join("").trim();
-    const short=t.replace(/^What was put in vs\. what it's worth$/,"Gains & losses").replace(/^Where everything is today$/,"Accounts")
-      .replace(/^Current mix vs\. target$/,"Mix").replace(/^Before December 31, 2026$/,"Before Dec 31").replace(/^January to April 2027$/,"Jan–Apr")
-      .replace(/^Monthly autopilot$/,"Monthly").replace(/^Protect the plan$/,"Protect").replace(/^Review every January$/,"Review").replace(/^Still missing$/,"Missing");
-    return `<a href="#${s.id}">${short}</a>`}).join("")}
+  return d.body.firstChild}
+const VIEWS=[
+  {id:"overview",t:"Overview",i:"◎",d:"",s:["s-2","s-8"]},
+  {id:"accounts",t:"Accounts",i:"▤",d:"Every account, who owns it and what's in it.",s:["s-0"]},
+  {id:"gains",t:"Gains & losses",i:"↕",d:"What went in, what came out and what each account made or lost.",s:["s-1","s-flow"]},
+  {id:"debts",t:"Debts",i:"⌂",d:"Mortgage, car loan and cards.",s:["s-debt"]},
+  {id:"plan",t:"Action plan",i:"✓",d:"What to do before Dec 31, January to April, and every month.",s:["s-3","s-4","s-5"]},
+  {id:"protect",t:"Protect",i:"⛨",d:"Insurance, wills and the yearly check-up.",s:["s-6","s-7"]}];
+const HALF=new Set(["s-6","s-7","s-8"]);
+const GC={"Retirement":"#6366f1","Taxable":"#f59e0b","Amazon stock":"#06b6d4","Ishaan":"#10b981"};
+function donut(groups,total){let a=0;const R=70,C=2*Math.PI*R;
+  return '<svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Share of money by group"><g transform="rotate(-90 90 90)">'+groups.map(([g,v])=>{const l=C*v/total;const s=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${GC[g]||'#94a3b8'}" stroke-width="22" stroke-dasharray="${Math.max(l-2,0)} ${C-l+2}" stroke-dashoffset="${-a}"/>`;a+=l;return s}).join("")+
+  `</g><text x="90" y="86" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Total</text><text x="90" y="107" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">${kt(total)}</text></svg>`}
+function overview(V,root){
+  const acc=V.accounts,total=acc.reduce((s,a)=>s+a.v,0);
+  const gm={};acc.forEach(a=>gm[a.g]=(gm[a.g]||0)+a.v);const groups=Object.entries(gm).sort((a,b)=>b[1]-a[1]);
+  const life=V.lifetime,lt=life.reduce((s,x)=>s+x.v,0),mn=Math.min(0,...life.map(x=>x.v)),mx=Math.max(0,...life.map(x=>x.v)),span=mx-mn||1,z=(-mn/span*100);
+  const today=new Date();today.setHours(0,0,0,0);
+  const up=V.next.filter(n=>new Date(n.d+"T23:59")>=today);
+  const soon=d=>(new Date(d+"T12:00")-today)/864e5<=14;
+  const fmtD=d=>{const x=new Date(d+"T12:00");return `${x.toLocaleString("en-US",{month:"short"})}<b>${x.getDate()}</b>`};
+  const mix=root.querySelector("#s-2");const bars=mix?[...mix.querySelectorAll(".bar")]:[];
+  const m=V.debts[0],c=V.debts[1];
+  return `<div class="cards">
+  <div class="card nw"><h3>Household investments</h3><div class="big">${usd(total)}</div>
+   <div class="note">${acc.length} accounts across Nihar, Puneetha and Ishaan. Debts are shown separately.</div>
+   <div class="stack">${groups.map(([g,v])=>`<span style="width:${v/total*100}%;background:${GC[g]}"></span>`).join("")}</div>
+   <div class="legend">${groups.map(([g,v])=>`<span><i style="background:${GC[g]}"></i>${esc(g)}<b>${usd(v)}</b></span>`).join("")}</div>
+   <div class="flags"><span class="flag r">Margin loan ${usd(V.margin)}</span><span class="flag r">${usd(V.cash_in_roths)} idle cash in Roth IRAs</span><span class="flag">Loss carryover ${usd(V.carryover)}</span></div></div>
+  <div class="card tile c4" style="--c:var(--down)"><h3>Lifetime trading result</h3><div class="v bad">${usd(lt,1)}</div><div class="s">All accounts, gains and losses netted</div></div>
+  <div class="card tile c4" style="--c:var(--brand)"><h3>Mortgage left</h3><div class="v">${usd(m.bal)}</div><div class="s">${m.rate} · ${usd(m.pay)}/mo · ends ${m.end}</div></div>
+  <div class="card tile c4" style="--c:var(--up)"><h3>Paid off next</h3><div class="v">${esc(c.n)}</div><div class="s">${usd(c.bal)} left · frees ${usd(c.pay)}/mo ${c.end}</div></div>
+  <div class="card c5"><h3>Where the money is</h3><div class="donut-wrap">${donut(groups,total)}<div class="alist">${acc.slice().sort((a,b)=>b.v-a.v).map(a=>`<div><i style="background:${GC[a.g]}"></i><span>${esc(a.n)} <small>${esc(a.o)}</small></span><b>${usd(a.v)}</b></div>`).join("")}</div></div></div>
+  <div class="card c7"><h3>Made or lost, by account <span>lifetime</span></h3><div class="div">${life.slice().sort((a,b)=>a.v-b.v).map(x=>{const w=Math.abs(x.v)/span*100,l=x.v<0?z-w:z;return `<div class="drow"><span>${esc(x.n)}</span><div class="dtrack" style="--z:${z}%"><div class="dbar" style="left:${l}%;width:${Math.max(w,.6)}%;background:${x.v<0?'var(--down)':'var(--up)'}"></div></div><span class="dv ${x.v<0?'bad':'good'}">${kf(x.v)}</span></div>`}).join("")}</div>
+   <div class="total"><span>Net</span><span class="bad">${usd(lt,1)}</span></div></div>
+  <div class="card c7"><h3>Coming up</h3><ul class="tl">${up.map(n=>`<li class="${soon(n.d)?'soon':''}"><span class="dt">${fmtD(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")}</ul></div>
+  <div class="card c5"><h3>Debts</h3>${V.debts.map(d=>`<div class="debt"><div class="row"><b>${esc(d.n)}</b><span>${usd(d.bal)} · ${d.rate}</span></div>${d.orig?`<div class="prog"><span style="width:${(1-d.bal/d.orig)*100}%"></span></div><div class="muted">${Math.round((1-d.bal/d.orig)*100)}% of ${usd(d.orig)} paid · ends ${d.end}</div>`:`<div class="muted">${usd(d.pay)}/mo · paid off ${d.end}</div>`}</div>`).join("")}
+   ${bars.length>=2?`<h3 style="margin-top:18px">Mix: now vs target</h3><div class="mix"><div><div class="lab">Now</div>${bars[0].outerHTML}</div><div><div class="lab">Target</div>${bars[1].outerHTML}</div></div>`:""}</div>
+  </div>`}
+let ROOT=null,V=null;
+function build(){
+  const secs={};ROOT.querySelectorAll("section").forEach(s=>{secs[s.id]=s;s.classList.remove("full");if(HALF.has(s.id))s.classList.add("half");
+    s.querySelectorAll("table").forEach(tb=>{if(tb.parentElement.classList.contains("tw"))return;const w=document.createElement("div");w.className="tw";tb.replaceWith(w);w.appendChild(tb)})});
+  const used=new Set(),views=[];const out=document.createElement("div");
+  VIEWS.forEach(v=>{const l=v.s.map(id=>secs[id]).filter(Boolean);if(!l.length&&!(v.id==="overview"&&V))return;l.forEach(s=>used.add(s.id));
+    const el=document.createElement("div");el.className="view";el.id="v-"+v.id;
+    if(v.id==="overview"&&V){el.innerHTML=overview(V,ROOT);const rest=l.filter(s=>s.id!=="s-2");if(rest.length){const h=document.createElement("div");h.className="sections";h.style.marginTop="16px";rest.forEach(s=>h.appendChild(s));el.appendChild(h)}}
+    else{const g=document.createElement("div");g.className="sections";l.forEach(s=>g.appendChild(s));el.appendChild(g)}
+    out.appendChild(el);views.push(v)});
+  const rest=Object.values(secs).filter(s=>!used.has(s.id));
+  if(rest.length){const el=document.createElement("div");el.className="view";el.id="v-more";const g=document.createElement("div");g.className="sections";rest.forEach(s=>g.appendChild(s));el.appendChild(g);out.appendChild(el);views.push({id:"more",t:"More",i:"…",d:""})}
+  $("#out").replaceChildren(out);
+  $("#nav").innerHTML=views.map(v=>`<a href="#${v.id}" data-v="${v.id}"><span class="i">${v.i}</span>${v.t}</a>`).join("");
+  window.__views=views;show()}
+function show(){const id=(location.hash||"#overview").slice(1);const el=$("#v-"+id)||document.querySelector(".view");if(!el)return;
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x===el));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on","v-"+a.dataset.v===el.id));
+  const v=(window.__views||[]).find(x=>"v-"+x.id===el.id)||{};const sub=ROOT&&ROOT.querySelector(".sub");const h=new Date().getHours();
+  $("#title").textContent=v.id==="overview"?"Good "+(h<12?"morning":h<17?"afternoon":"evening")+", Nihar":v.t||"";
+  $("#desc").textContent=v.id==="overview"&&sub?sub.textContent:v.d||"";window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);
 async function load(){
+  if(window.__PREVIEW_DATA){const j=window.__PREVIEW_DATA;ROOT=clean(j.html);V=j.viz||null;build();$("#st").textContent="Preview";return}
   const c=cfg();
-  if(!c){$("#out").innerHTML='<div class="empty">Tap <b>Sync</b> and paste your GitHub token to load the plan.</div>';$("#nav").innerHTML="";$("#st").textContent="";return}
+  if(!c){$("#out").innerHTML='<div class="card empty">Tap <b>Sync token</b> and paste your GitHub token to load the plan.</div>';return}
   $("#st").textContent="Loading…";
   try{const r=await fetch("https://api.github.com/repos/"+c.repo+"/contents/"+FILE,{cache:"no-store",headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
     if(!r.ok)throw new Error(r.status);
-    const j=JSON.parse(b64d((await r.json()).content));
-    $("#out").innerHTML=clean(j.html);decorate();$("#st").textContent="Updated "+(j.updated||"");
-  }catch(e){$("#out").innerHTML='<div class="empty">Could not load the plan ('+e.message+'). Check the token with Sync.</div>';$("#st").textContent=""}}
-$("#refresh").onclick=load;
-$("#sync").onclick=()=>{
+    const j=JSON.parse(b64d((await r.json()).content));ROOT=clean(j.html);V=j.viz||null;build();$("#st").textContent="Updated "+(j.updated||"");
+  }catch(e){$("#out").innerHTML='<div class="card empty">Could not load the plan ('+esc(e.message)+'). Check the token with Sync.</div>';$("#st").textContent=""}}
+const sync=()=>{
   if(localStorage.getItem(OWN)){if(confirm("Stop using the token saved for this page?")){localStorage.removeItem(OWN);load()}return}
   const repo=prompt("Private data repo (owner/name):","niharkarra/task-tracker-data");if(!repo)return;
   const token=prompt("Fine-grained GitHub token for that repo (Contents: read):");if(!token)return;
   localStorage.setItem(OWN,JSON.stringify({repo:repo.trim(),token:token.trim()}));load()};
+$("#refresh").onclick=load;$("#refresh2").onclick=load;$("#sync").onclick=sync;$("#sync2").onclick=sync;
 load();
 </script>
 </body>
