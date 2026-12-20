@@ -105,6 +105,49 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:6px 0 4px}.bar span{display:block;height:100%}
 ol,ul{padding-left:20px;margin:6px 0}li{margin:5px 0}p{margin:8px 0}
 .empty{padding:40px;text-align:center}
+/* View banner */
+.vban{position:relative;overflow:hidden;border-radius:var(--r);padding:20px 22px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,var(--g1,#1e1b4b),var(--g2,#4338ca) 55%,var(--g3,#0891b2));box-shadow:var(--sh)}
+.vban::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffffff2e,transparent 70%);pointer-events:none}
+.vban .row{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.vban .m{flex:1 1 150px;background:#ffffff18;border:1px solid #ffffff2a;border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
+.vban .m .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#e0e7ff;font-weight:700}
+.vban .m .v{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.vban .m .v.neg{color:#fecaca}.vban .m .v.pos{color:#bbf7d0}
+/* Section polish */
+section{border-top:3px solid var(--c,var(--brand))}
+section h2 .ic{background:color-mix(in srgb,var(--c,var(--brand)) 16%,transparent)}
+section.a-red{--c:#ef4444}section.a-blue{--c:#6366f1}section.a-amber{--c:#f59e0b}section.a-violet{--c:#8b5cf6}section.a-teal{--c:#14b8a6}section.a-pink{--c:#ec4899}section.a-green{--c:#10b981}section.a-indigo{--c:#4338ca}
+section>p>b:first-child{display:block;margin-top:14px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.tw{box-shadow:0 1px 0 var(--line)}
+th{position:sticky;top:0;z-index:1}
+td:first-child{font-weight:600}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel-2) 55%,transparent)}
+td.n.bad,td.n.good,th.n.bad,th.n.good{white-space:nowrap}
+td.n.bad::before,td.n.good::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;background:currentColor;opacity:.7}
+/* Lists as steps and notes */
+section ol{list-style:none;counter-reset:st;padding:0;margin:8px 0;display:grid;gap:10px}
+section ol>li{counter-increment:st;position:relative;margin:0;padding:12px 14px 12px 52px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px}
+section ol>li::before{content:counter(st);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff;background:linear-gradient(135deg,var(--c,var(--brand)),var(--brand-2))}
+section ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+section ul>li{position:relative;margin:0;padding:9px 12px 9px 30px;border-radius:10px;background:color-mix(in srgb,var(--c,var(--brand)) 6%,transparent)}
+section ul>li::before{content:"";position:absolute;left:12px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--c,var(--brand))}
+section ol .tw,section li .tw{margin-top:10px;background:var(--panel)}
+/* Account cards */
+.acards{display:grid;gap:18px}
+.agroup h4{margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;font-size:1rem}
+.agroup h4 span{color:var(--mute);font-weight:600;font-size:.85rem}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.acard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.acard:hover{transform:translateY(-2px)}
+.acard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--ac,var(--brand))}
+.acard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.acard .nm{font-weight:700;font-size:.92rem;line-height:1.3}
+.acard .val{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap}
+.acard .ct{font-size:.82rem;color:var(--mute);flex:1}
+.acard .ct b{color:var(--ink)}
+.acard .vd{align-self:flex-start;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel-2)}
+.acard .vd .bad,.acard .vd.bad{color:var(--down)}.acard .vd .good,.acard .vd.good{color:var(--up)}
+.acard .vd .tag{background:none;padding:0}
 .mtools{display:none;gap:8px}.mtools button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 10px}
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
@@ -189,6 +232,25 @@ function overview(V,root){
   <div class="card c7"><h3>Coming up</h3><ul class="tl">${up.map(n=>`<li class="${soon(n.d)?'soon':''}"><span class="dt">${fmtD(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")}</ul></div>
   <div class="card c5"><h3>Debts</h3>${V.debts.map(d=>`<div class="debt"><div class="row"><b>${esc(d.n)}</b><span>${usd(d.bal)} · ${d.rate}</span></div>${d.orig?`<div class="prog"><span style="width:${(1-d.bal/d.orig)*100}%"></span></div><div class="muted">${Math.round((1-d.bal/d.orig)*100)}% of ${usd(d.orig)} paid · ends ${d.end}</div>`:`<div class="muted">${usd(d.pay)}/mo · paid off ${d.end}</div>`}</div>`).join("")}</div>
   </div>`}
+const GRAD={accounts:["#0c4a6e","#0369a1","#06b6d4"],gains:["#4c0519","#be123c","#f97316"],debts:["#1e1b4b","#4338ca","#7c3aed"],plan:["#064e3b","#047857","#10b981"],protect:["#1e293b","#334155","#64748b"],family:["#3b0764","#7e22ce","#db2777"],more:["#1e293b","#334155","#64748b"]};
+function metrics(id,el){if(!V)return[];const a=V.accounts,tot=a.reduce((s,x)=>s+x.v,0),lt=V.lifetime;
+  if(id==="accounts"){const big=a.slice().sort((x,y)=>y.v-x.v)[0];return[["Accounts",a.length],["Total",usd(tot)],["Largest",esc(big.n)+" · "+k2(big.v)],["People",[...new Set(a.map(x=>x.o))].length]]}
+  if(id==="gains"){const s=lt.slice().sort((x,y)=>x.v-y.v);const n=lt.reduce((t,x)=>t+x.v,0);return[["Lifetime net",usd(n,1),n<0?"neg":"pos"],["Worst",esc(s[0].n)+" · "+k2(s[0].v),"neg"],["Best",esc(s[s.length-1].n)+" · "+k2(s[s.length-1].v),"pos"],["Loss carryover",usd(V.carryover)]]}
+  if(id==="debts"){const d=V.debts,b=d.reduce((t,x)=>t+x.bal,0),p=d.reduce((t,x)=>t+x.pay,0);const m=d.find(x=>x.orig);return[["Total owed",usd(b)],["Monthly payments",usd(p)],["Highest rate",d.map(x=>x.rate).sort().pop()],["Mortgage paid",m?Math.round((1-m.bal/m.orig)*100)+"%":"—"]]}
+  if(id==="plan"){const n=el.querySelectorAll("ol>li").length;const today=new Date();today.setHours(0,0,0,0);const nx=V.next.find(x=>new Date(x.d+"T23:59")>=today);return[["Steps",n],["Next deadline",nx?new Date(nx.d+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):"—"],["Idle Roth cash",usd(V.cash_in_roths),"neg"],["Margin loan",usd(V.margin),"neg"]]}
+  if(id==="family"){const r=[...el.querySelectorAll("tr")].filter(t=>/total/i.test(t.cells[0]?.textContent||"")&&t.cells.length>=5).pop();if(r){const c=[...r.cells].map(x=>x.textContent.trim());return[["Worth now",c[3]],["Open loss",c[4],"neg"]]}return[]}
+  return[["Items",el.querySelectorAll("li").length]]}
+const k2=v=>(v<0?"-":"")+"$"+(Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+"k":Math.abs(v));
+function banner(v,el){const g=GRAD[v.id]||GRAD.more;const m=metrics(v.id,el);if(!m.length)return null;const b=document.createElement("div");b.className="vban";
+  b.style.cssText=`--g1:${g[0]};--g2:${g[1]};--g3:${g[2]}`;b.innerHTML=`<div class="row">${m.map(([l,val,c])=>`<div class="m"><div class="l">${l}</div><div class="v ${c||""}">${val}</div></div>`).join("")}</div>`;return b}
+function accountCards(sec){const t=sec.querySelector("table");if(!t)return;const rows=[...t.querySelectorAll("tr")].filter(r=>r.querySelectorAll("td").length>=5);if(!rows.length)return;
+  const groups={};rows.forEach(r=>{const c=r.querySelectorAll("td");const o=c[1].textContent.trim()||"Other";(groups[o]=groups[o]||[]).push(c)});
+  const num=s=>parseFloat((s.match(/[\d,]+/)||["0"])[0].replace(/,/g,""))||0;
+  const wrap=document.createElement("div");wrap.className="acards";
+  wrap.innerHTML=Object.entries(groups).map(([o,cs])=>{const sum=cs.reduce((s,c)=>s+num(c[2].textContent),0);
+    return `<div class="agroup"><h4>${esc(o)}<span>${sum?usd(sum):""}</span></h4><div class="agrid">`+cs.map(c=>{const vd=c[4];const cls=vd.querySelector(".bad")||vd.classList.contains("bad")?"var(--down)":vd.querySelector(".good")||vd.classList.contains("good")?"var(--up)":"var(--warn)";
+      return `<div class="acard" style="--ac:${cls}"><div class="t"><div class="nm">${c[0].innerHTML}</div><div class="val">${c[2].innerHTML}</div></div><div class="ct">${c[3].innerHTML}</div><div class="vd ${vd.className}" style="color:${cls}">${vd.innerHTML}</div></div>`}).join("")+`</div></div>`}).join("");
+  const tw=t.closest(".tw")||t;tw.replaceWith(wrap)}
 let ROOT=null,V=null;
 function build(){
   const secs={};ROOT.querySelectorAll("section").forEach(s=>{secs[s.id]=s;s.classList.remove("full");if(HALF.has(s.id))s.classList.add("half");
@@ -197,7 +259,9 @@ function build(){
   VIEWS.forEach(v=>{const l=v.s.map(id=>secs[id]).filter(Boolean);if(!l.length&&!(v.id==="overview"&&V))return;l.forEach(s=>used.add(s.id));
     const el=document.createElement("div");el.className="view";el.id="v-"+v.id;
     if(v.id==="overview"&&V){el.innerHTML=overview(V,ROOT);const rest=l.filter(s=>s.id!=="s-2");if(rest.length){const h=document.createElement("div");h.className="sections";h.style.marginTop="16px";rest.forEach(s=>h.appendChild(s));el.appendChild(h)}}
-    else{const g=document.createElement("div");g.className="sections";l.forEach(s=>g.appendChild(s));el.appendChild(g)}
+    else{const g=document.createElement("div");g.className="sections";l.forEach(s=>g.appendChild(s));el.appendChild(g);
+      if(v.id==="accounts"&&secs["s-0"])accountCards(secs["s-0"]);
+      const b=banner(v,el);if(b)el.prepend(b)}
     out.appendChild(el);views.push(v)});
   const rest=Object.values(secs).filter(s=>!used.has(s.id));
   if(rest.length){const el=document.createElement("div");el.className="view";el.id="v-more";const g=document.createElement("div");g.className="sections";rest.forEach(s=>g.appendChild(s));el.appendChild(g);out.appendChild(el);views.push({id:"more",t:"More",i:"…",d:""})}
