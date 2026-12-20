@@ -4,41 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4f6ef7">
 <title>Investing Plan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
 <style>
-:root { --bg:#f7f7f5; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#0a6cff; --bad:#c62828; --good:#2e7d32; --line:#e3e3e0; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececec; --muted:#9a9aa0; --accent:#5b9dff; --bad:#ef6b6b; --good:#6fcf75; --line:#2e2e33; } }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:24px 16px 60px; }
-  h1 { margin:0 0 4px; font-size:26px; } h2 { margin:32px 0 10px; font-size:19px; border-bottom:2px solid var(--line); padding-bottom:6px; }
-  .muted { color:var(--muted); font-size:13px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
-  .card .v { font-size:22px; font-weight:600; }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:8px 0; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:var(--bg); font-weight:600; font-size:13px; }
-  td.n, th.n { text-align:right; white-space:nowrap; }
-  .bad { color:var(--bad); } .good { color:var(--good); }
-  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:9px; background:var(--line); }
-  ol li, ul li { margin:4px 0; }
-  .bar { display:flex; height:22px; border-radius:6px; overflow:hidden; margin:6px 0 2px; }
-  .bar span { display:block; height:100%; }
-  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
-  .top button { font:inherit; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
-  .empty { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+:root{--bg:#eef1f7;--card:#fff;--card2:#f7f8fc;--text:#1a2133;--mute:#69728a;--line:#e3e7ef;
+  --red:#e5484d;--amber:#e38a17;--green:#2e9e5b;--blue:#4f6ef7;--violet:#8b5cf6;--teal:#14a3a3;--pink:#e2557f;--indigo:#4338ca;
+  --shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.06);--shadow-h:0 2px 4px rgba(20,30,60,.06),0 12px 30px rgba(20,30,60,.10);--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#191e30;--card2:#1f2539;--text:#e8ebf5;--mute:#9aa3bd;--line:#2a3150;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);--shadow-h:0 2px 4px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;
+  background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--blue) 14%,transparent),transparent),
+  radial-gradient(900px 500px at 100% 0%,color-mix(in srgb,var(--violet) 12%,transparent),transparent),var(--bg);background-attachment:fixed}
+header{position:sticky;top:0;z-index:10;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h1 .logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;background:linear-gradient(135deg,var(--blue),var(--violet))}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+nav.jump a{font-size:12.5px;text-decoration:none;color:var(--text);padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);transition:.15s}
+nav.jump a:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.tools{display:flex;align-items:center;gap:6px}
+button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:var(--shadow)}
+button:hover{border-color:var(--blue)}
+#st{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+#st:not(:empty)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.wrap{max-width:1180px;margin:0 auto;padding:6px 20px 48px}
+.sub{color:var(--mute);font-size:13px;margin:14px 2px 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent,var(--blue))}
+.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
+.stat .v{font-size:24px;font-weight:750;margin-top:2px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);position:relative;scroll-margin-top:80px;transition:box-shadow .2s;min-width:0}
+section:hover{box-shadow:var(--shadow-h)}
+section::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--accent,var(--blue))}
+section.full{grid-column:1/-1}
+#s-6,#s-7,#s-8{grid-column:auto}
+h2{margin:2px 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2 .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--accent,var(--blue)) 15%,transparent)}
+.a-red{--accent:var(--red)}.a-blue{--accent:var(--blue)}.a-amber{--accent:var(--amber)}.a-violet{--accent:var(--violet)}
+.a-teal{--accent:var(--teal)}.a-pink{--accent:var(--pink)}.a-green{--accent:var(--green)}.a-indigo{--accent:var(--indigo)}
+.tw{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td,tr:last-child th{border-bottom:0}
+th{background:var(--card2);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+tr:last-child th{text-transform:none;font-size:13.5px;color:var(--text)}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent,var(--blue)) 5%,transparent)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber);font-weight:600;white-space:nowrap}
+.muted{color:var(--mute);font-size:12.5px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:8px 0 4px;box-shadow:inset 0 0 0 1px var(--line)}
+.bar span{display:block;height:100%}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:6px 0}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:20px;text-align:center;box-shadow:var(--shadow)}
+@media(max-width:640px){header{padding:10px 14px}.wrap{padding:4px 12px 40px}nav.jump{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}}
 </style>
 </head>
 <body>
-<main>
-<div class="top"><span class="muted" id="st"></span><span><button id="refresh">Refresh</button> <button id="sync">Sync</button></span></div>
-<div id="out"><div class="empty">Loading&hellip;</div></div>
-</main>
+<header>
+  <h1><span class="logo">📈</span>Investing Plan</h1>
+  <nav class="jump" id="nav"></nav>
+  <div class="tools"><span id="st"></span><button id="refresh">Refresh</button><button id="sync">Sync</button></div>
+</header>
+<div class="wrap" id="out"><div class="empty">Loading&hellip;</div></div>
 <script>
-// This public page holds no data. It reads investing.json from a PRIVATE GitHub repo
-// using the fine-grained token already saved by the task tracker on this site
-// (localStorage "tasks-bills-sync", read only here), or one entered via Sync.
-const OWN="investing-sync", TT="tasks-bills-sync", FILE="investing.json";
+// Public page, no data. Loads investing.json from a PRIVATE repo with the token the
+// task tracker already saved on this site (localStorage "tasks-bills-sync", read only),
+// or with one entered through Sync (kept under "investing-sync").
+const OWN="investing-sync",TT="tasks-bills-sync",FILE="investing.json";
 const $=s=>document.querySelector(s);
 const cfg=()=>JSON.parse(localStorage.getItem(OWN)||"null")||JSON.parse(localStorage.getItem(TT)||"null");
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
@@ -46,14 +84,22 @@ function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div
   d.querySelectorAll("script,iframe,object,embed,link,meta,style").forEach(e=>e.remove());
   d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));
   return d.body.firstChild.innerHTML}
+function decorate(){
+  document.querySelectorAll("#out table").forEach(t=>{const w=document.createElement("div");w.className="tw";t.replaceWith(w);w.appendChild(t)});
+  $("#nav").innerHTML=[...document.querySelectorAll("#out section")].map(s=>{const h=s.querySelector("h2");
+    const t=[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains("ic"))).map(n=>n.textContent).join("").trim();
+    const short=t.replace(/^What was put in vs\. what it's worth$/,"Gains & losses").replace(/^Where everything is today$/,"Accounts")
+      .replace(/^Current mix vs\. target$/,"Mix").replace(/^Before December 31, 2026$/,"Before Dec 31").replace(/^January to April 2027$/,"Jan–Apr")
+      .replace(/^Monthly autopilot$/,"Monthly").replace(/^Protect the plan$/,"Protect").replace(/^Review every January$/,"Review").replace(/^Still missing$/,"Missing");
+    return `<a href="#${s.id}">${short}</a>`}).join("")}
 async function load(){
   const c=cfg();
-  if(!c){$("#out").innerHTML='<div class="empty">Tap <b>Sync</b> and paste your GitHub token to load the plan.</div>';$("#st").textContent="";return}
+  if(!c){$("#out").innerHTML='<div class="empty">Tap <b>Sync</b> and paste your GitHub token to load the plan.</div>';$("#nav").innerHTML="";$("#st").textContent="";return}
   $("#st").textContent="Loading…";
   try{const r=await fetch("https://api.github.com/repos/"+c.repo+"/contents/"+FILE,{cache:"no-store",headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
     if(!r.ok)throw new Error(r.status);
     const j=JSON.parse(b64d((await r.json()).content));
-    $("#out").innerHTML=clean(j.html);$("#st").textContent="Updated "+(j.updated||"");
+    $("#out").innerHTML=clean(j.html);decorate();$("#st").textContent="Updated "+(j.updated||"");
   }catch(e){$("#out").innerHTML='<div class="empty">Could not load the plan ('+e.message+'). Check the token with Sync.</div>';$("#st").textContent=""}}
 $("#refresh").onclick=load;
 $("#sync").onclick=()=>{
