@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Investing Plan</title>
+<style>
+:root { --bg:#f7f7f5; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#0a6cff; --bad:#c62828; --good:#2e7d32; --line:#e3e3e0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececec; --muted:#9a9aa0; --accent:#5b9dff; --bad:#ef6b6b; --good:#6fcf75; --line:#2e2e33; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { margin:0 0 4px; font-size:26px; } h2 { margin:32px 0 10px; font-size:19px; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card .v { font-size:22px; font-weight:600; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:8px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--bg); font-weight:600; font-size:13px; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  .bad { color:var(--bad); } .good { color:var(--good); }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:9px; background:var(--line); }
+  ol li, ul li { margin:4px 0; }
+  .bar { display:flex; height:22px; border-radius:6px; overflow:hidden; margin:6px 0 2px; }
+  .bar span { display:block; height:100%; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .top button { font:inherit; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+  .empty { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="muted" id="st"></span><span><button id="refresh">Refresh</button> <button id="sync">Sync</button></span></div>
+<div id="out"><div class="empty">Loading&hellip;</div></div>
+</main>
+<script>
+// This public page holds no data. It reads investing.json from a PRIVATE GitHub repo
+// using the fine-grained token already saved by the task tracker on this site
+// (localStorage "tasks-bills-sync", read only here), or one entered via Sync.
+const OWN="investing-sync", TT="tasks-bills-sync", FILE="investing.json";
+const $=s=>document.querySelector(s);
+const cfg=()=>JSON.parse(localStorage.getItem(OWN)||"null")||JSON.parse(localStorage.getItem(TT)||"null");
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html");
+  d.querySelectorAll("script,iframe,object,embed,link,meta,style").forEach(e=>e.remove());
+  d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));
+  return d.body.firstChild.innerHTML}
+async function load(){
+  const c=cfg();
+  if(!c){$("#out").innerHTML='<div class="empty">Tap <b>Sync</b> and paste your GitHub token to load the plan.</div>';$("#st").textContent="";return}
+  $("#st").textContent="Loading…";
+  try{const r=await fetch("https://api.github.com/repos/"+c.repo+"/contents/"+FILE,{cache:"no-store",headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
+    if(!r.ok)throw new Error(r.status);
+    const j=JSON.parse(b64d((await r.json()).content));
+    $("#out").innerHTML=clean(j.html);$("#st").textContent="Updated "+(j.updated||"");
+  }catch(e){$("#out").innerHTML='<div class="empty">Could not load the plan ('+e.message+'). Check the token with Sync.</div>';$("#st").textContent=""}}
+$("#refresh").onclick=load;
+$("#sync").onclick=()=>{
+  if(localStorage.getItem(OWN)){if(confirm("Stop using the token saved for this page?")){localStorage.removeItem(OWN);load()}return}
+  const repo=prompt("Private data repo (owner/name):","niharkarra/task-tracker-data");if(!repo)return;
+  const token=prompt("Fine-grained GitHub token for that repo (Contents: read):");if(!token)return;
+  localStorage.setItem(OWN,JSON.stringify({repo:repo.trim(),token:token.trim()}));load()};
+load();
+</script>
+</body>
+</html>
