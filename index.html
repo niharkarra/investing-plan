@@ -187,8 +187,7 @@ function overview(V,root){
   <div class="card c7"><h3>Made or lost, by account <span>lifetime</span></h3><div class="div">${life.slice().sort((a,b)=>a.v-b.v).map(x=>{const w=Math.abs(x.v)/span*100,l=x.v<0?z-w:z;return `<div class="drow"><span>${esc(x.n)}</span><div class="dtrack" style="--z:${z}%"><div class="dbar" style="left:${l}%;width:${Math.max(w,.6)}%;background:${x.v<0?'var(--down)':'var(--up)'}"></div></div><span class="dv ${x.v<0?'bad':'good'}">${kf(x.v)}</span></div>`}).join("")}</div>
    <div class="total"><span>Net</span><span class="bad">${usd(lt,1)}</span></div></div>
   <div class="card c7"><h3>Coming up</h3><ul class="tl">${up.map(n=>`<li class="${soon(n.d)?'soon':''}"><span class="dt">${fmtD(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")}</ul></div>
-  <div class="card c5"><h3>Debts</h3>${V.debts.map(d=>`<div class="debt"><div class="row"><b>${esc(d.n)}</b><span>${usd(d.bal)} · ${d.rate}</span></div>${d.orig?`<div class="prog"><span style="width:${(1-d.bal/d.orig)*100}%"></span></div><div class="muted">${Math.round((1-d.bal/d.orig)*100)}% of ${usd(d.orig)} paid · ends ${d.end}</div>`:`<div class="muted">${usd(d.pay)}/mo · paid off ${d.end}</div>`}</div>`).join("")}
-   ${bars.length>=2?`<h3 style="margin-top:18px">Mix: now vs target</h3><div class="mix"><div><div class="lab">Now</div>${bars[0].outerHTML}</div><div><div class="lab">Target</div>${bars[1].outerHTML}</div></div>`:""}</div>
+  <div class="card c5"><h3>Debts</h3>${V.debts.map(d=>`<div class="debt"><div class="row"><b>${esc(d.n)}</b><span>${usd(d.bal)} · ${d.rate}</span></div>${d.orig?`<div class="prog"><span style="width:${(1-d.bal/d.orig)*100}%"></span></div><div class="muted">${Math.round((1-d.bal/d.orig)*100)}% of ${usd(d.orig)} paid · ends ${d.end}</div>`:`<div class="muted">${usd(d.pay)}/mo · paid off ${d.end}</div>`}</div>`).join("")}</div>
   </div>`}
 let ROOT=null,V=null;
 function build(){
