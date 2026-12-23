@@ -241,7 +241,7 @@ section.bare>h2{display:none}
 .opt-sum .v.pos,.otr .og.pos{color:var(--up)}.opt-sum .v.neg,.otr .og.neg{color:var(--down)}
 .opt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .opt-grid .card{grid-column:span 12}.opt-grid .c6{grid-column:span 6}
-.otr{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.otr{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .otr:first-of-type{border-top:0}
 .otr .ot{font-weight:750}.otr .os{font-size:.8rem;color:var(--mute);margin-top:2px}
 .otr .og{font-weight:800;text-align:right}.otr .og small{display:block;font-weight:600;font-size:.72rem;color:var(--mute)}
@@ -340,9 +340,6 @@ function optionsView(O){
   const risk=puts.reduce((s,t)=>s+t.k*100*t.q,0);
   const watch=O.watch.map(w=>`<div class="wrow"><b>${esc(w.s)}</b><div><div>Sell the $${w.k} put</div><div class="os" style="font-size:.8rem;color:var(--mute)">You would own it at $${w.own.toFixed(2)}</div></div><div style="text-align:right"><b class="pos" style="color:var(--up)">+${usd(w.p)}</b><div class="os" style="font-size:.74rem;color:var(--mute)">needs ${usd(w.c)} cash</div></div></div>`).join("");
   return `<div class="opt-sum">
-   <div class="sbox"><div class="l">Open trades</div><div class="v">${T.length}</div></div>
-   <div class="sbox"><div class="l">Collected</div><div class="v">${usd(prem)}</div></div>
-   <div class="sbox"><div class="l">Kept so far</div><div class="v ${gain<0?"neg":"pos"}">${usd(gain,1)}</div></div>
    <div class="sbox"><div class="l">Calls / puts</div><div class="v">${calls.length} / ${puts.length}</div></div>
    <div class="sbox"><div class="l">Cash held for puts</div><div class="v">${usd(risk)}</div></div></div>
   <div class="opt-grid">
