@@ -254,6 +254,18 @@ section.bare>h2{display:none}
 .ogroup{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:800;margin:14px 0 2px}
 .ogroup:first-of-type{margin-top:0}
 @media(max-width:900px){.opt-grid .c6{grid-column:span 12}}
+
+.per{display:grid;gap:8px}
+.prow2{display:grid;grid-template-columns:120px 1fr 120px;gap:12px;align-items:center;font-size:.86rem}
+.prow2 .pb{height:12px;border-radius:999px;background:var(--panel-2);overflow:hidden}
+.prow2 .pb span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.prow2 .pv{text-align:right;font-weight:750}.prow2 .pv small{display:block;font-weight:600;font-size:.7rem;color:var(--mute)}
+.prow2.now .pl{font-weight:800}
+.avgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.avgs div{background:var(--panel-2);border-radius:12px;padding:10px 14px}
+.avgs .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700}
+.avgs .v{font-size:1.25rem;font-weight:800}
+.opt-grid .c6.per-card{grid-column:span 6}
 </style>
 </head>
 <body>
@@ -291,7 +303,7 @@ const VIEWS=[
   {id:"debts",t:"Debts",i:"⌂",d:"Mortgage, car loan and cards.",s:["s-debt"]},
   {id:"plan",t:"Action plan",i:"✓",d:"What to do before Dec 31, January to April, and every month.",s:["s-3","s-4","s-5"]},
   {id:"protect",t:"Protect",i:"⛨",d:"Insurance, wills and the yearly check-up.",s:["s-6","s-7"]},
-  {id:"options",t:"Options",i:"◇",d:"Covered calls and cash-secured puts: what is open, what it earned and what is next.",s:[]},
+  {id:"options",t:"Wheel trades",i:"◇",d:"Covered calls and cash-secured puts: what is open, what it earns each week and month, and what is next.",s:[]},
   {id:"family",t:"Family",i:"♡",d:"Relatives' accounts, kept apart from the household numbers.",s:["s-family"]}];
 const HALF=new Set(["s-6","s-7","s-8"]);
 const GC={"Retirement":"#6366f1","Taxable":"#f59e0b","Amazon stock":"#06b6d4","Kids":"#10b981"};
@@ -328,23 +340,49 @@ function optionsView(O){
   const today=new Date();today.setHours(0,0,0,0);
   const dl=e=>Math.round((new Date(e+"T12:00")-today)/864e5);
   const fd=e=>new Date(e+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-  const T=O.trades.filter(t=>dl(t.e)>=0).sort((a,b)=>a.e.localeCompare(b.e)||a.s.localeCompare(b.s));
+  const fs=e=>new Date(e+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const ALL=O.trades.slice().sort((a,b)=>a.e.localeCompare(b.e)||a.s.localeCompare(b.s));
+  const T=ALL.filter(t=>dl(t.e)>=0),X=ALL.filter(t=>dl(t.e)<0),CL=O.closed||[];
   const row=t=>{const d=dl(t.e),gn=t.g,pct=Math.round(gn/t.p*100);
-    return `<div class="otr ${d<=14?"soon":""}"><div><span class="tag2 ${t.t.toLowerCase()}">${t.t==="Call"?"CALL":"PUT"}</span></div>
-    <div><div class="ot">${esc(t.s)} $${t.k} · ${t.q} contract${t.q>1?"s":""}</div><div class="os">${esc(t.b)}${t.px?" · stock $"+t.px:""}</div><div class="os">Expires ${fd(t.e)} · <span class="dleft">${d} day${d===1?"":"s"} left</span></div></div>
+    return `<div class="otr ${d>=0&&d<=14?"soon":""}"><div><span class="tag2 ${t.t.toLowerCase()}">${t.t==="Call"?"CALL":"PUT"}</span></div>
+    <div><div class="ot">${esc(t.s)} $${t.k} · ${t.q} contract${t.q>1?"s":""}</div><div class="os">${esc(t.b)}${t.px?" · stock $"+t.px:""}</div><div class="os">Sold ${fs(t.d)} · expires ${fd(t.e)} · <span class="dleft">${d>=0?d+" day"+(d===1?"":"s")+" left":"expired, confirm the result"}</span></div></div>
     <div class="og ${gn<0?"neg":"pos"}">${usd(gn,1)}<small>of ${usd(t.p)} collected (${pct}%)</small></div></div>`};
   const groups={};T.forEach(t=>(groups[t.e]=groups[t.e]||[]).push(t));
   const open=Object.keys(groups).sort().map(e=>`<div class="ogroup">Expires ${fd(e)}</div>`+groups[e].map(row).join("")).join("");
-  const prem=T.reduce((s,t)=>s+t.p,0),gain=T.reduce((s,t)=>s+t.g,0);
-  const puts=T.filter(t=>t.t==="Put"),calls=T.filter(t=>t.t==="Call");
+  const exp=X.length?`<div class="ogroup">Expired, waiting for you to confirm</div>`+X.map(row).join(""):"";
+  const gain=T.reduce((s,t)=>s+t.g,0),puts=T.filter(t=>t.t==="Put"),calls=T.filter(t=>t.t==="Call");
   const risk=puts.reduce((s,t)=>s+t.k*100*t.q,0);
+  // weekly and monthly income
+  const mon=d=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)};
+  const sales=[...ALL.map(t=>({d:t.d,p:t.p})),...CL.map(t=>({d:t.d,p:t.p}))];
+  const kept=CL.map(t=>({d:t.c,p:t.kept}));
+  const wk={},mo={};
+  sales.forEach(x=>{const w=mon(x.d),m=x.d.slice(0,7);(wk[w]=wk[w]||{c:0,n:0,k:0}).c+=x.p;wk[w].n++;(mo[m]=mo[m]||{c:0,n:0,k:0}).c+=x.p;mo[m].n++});
+  kept.forEach(x=>{const w=mon(x.d),m=x.d.slice(0,7);(wk[w]=wk[w]||{c:0,n:0,k:0}).k+=x.p;(mo[m]=mo[m]||{c:0,n:0,k:0}).k+=x.p});
+  const weeks=[];for(let w=mon(O.start);w<=mon(today.toISOString().slice(0,10));){weeks.push(w);const x=new Date(w+"T12:00");x.setDate(x.getDate()+7);w=x.toISOString().slice(0,10)}
+  const months=[];{let y=+O.start.slice(0,4),m=+O.start.slice(5,7);const ty=today.getFullYear(),tm=today.getMonth()+1;while(y<ty||(y===ty&&m<=tm)){months.push(y+"-"+String(m).padStart(2,"0"));m++;if(m>12){m=1;y++}}}
+  const totC=sales.reduce((s,x)=>s+x.p,0),totK=kept.reduce((s,x)=>s+x.p,0);
+  const mxW=Math.max(1,...weeks.map(w=>(wk[w]||{c:0}).c)),mxM=Math.max(1,...months.map(m=>(mo[m]||{c:0}).c));
+  const wlab=w=>{const e=new Date(w+"T12:00");e.setDate(e.getDate()+6);return fs(w)+" – "+fs(e.toISOString().slice(0,10))};
+  const mlab=m=>new Date(m+"-15T12:00").toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  const cw=mon(today.toISOString().slice(0,10)),cm=today.toISOString().slice(0,7);
+  const per=(list,data,mx,lab,cur)=>list.slice().reverse().map(k=>{const d=data[k]||{c:0,n:0,k:0};return `<div class="prow2 ${k===cur?"now":""}"><span class="pl">${lab(k)}</span><div class="pb"><span style="width:${d.c/mx*100}%"></span></div><span class="pv">${usd(d.c)}<small>${d.n} trade${d.n===1?"":"s"}${d.k?" · kept "+usd(d.k):""}</small></span></div>`}).join("");
+  const avgW=totC/weeks.length,avgM=totC/months.length;
   const watch=O.watch.map(w=>`<div class="wrow"><b>${esc(w.s)}</b><div><div>Sell the $${w.k} put</div><div class="os" style="font-size:.8rem;color:var(--mute)">You would own it at $${w.own.toFixed(2)}</div></div><div style="text-align:right"><b class="pos" style="color:var(--up)">+${usd(w.p)}</b><div class="os" style="font-size:.74rem;color:var(--mute)">needs ${usd(w.c)} cash</div></div></div>`).join("");
   return `<div class="opt-sum">
-   <div class="sbox"><div class="l">Calls / puts</div><div class="v">${calls.length} / ${puts.length}</div></div>
+   <div class="sbox"><div class="l">Avg per week</div><div class="v pos">${usd(avgW)}</div></div>
+   <div class="sbox"><div class="l">Avg per month</div><div class="v pos">${usd(avgM)}</div></div>
+   <div class="sbox"><div class="l">Calls / puts open</div><div class="v">${calls.length} / ${puts.length}</div></div>
    <div class="sbox"><div class="l">Cash held for puts</div><div class="v">${usd(risk)}</div></div></div>
   <div class="opt-grid">
-   <div class="card"><h3>Open trades <span>${esc(O.acct)} · read ${fd(O.asof)}</span></h3>${open||'<div class="muted">No open trades.</div>'}
-    <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">"Kept so far" is what you would keep if every option closed now at today's price. Refreshed when you ask.</div></div>
+   <div class="card c6"><h3>Per week <span>premium collected</span></h3><div class="per">${per(weeks,wk,mxW,wlab,cw)}</div>
+    <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">Counted on the day each option was sold. "Kept" is added when a trade is closed or expires.</div></div>
+   <div class="card c6"><h3>Per month <span>premium collected</span></h3>
+    <div class="avgs"><div><div class="l">Collected so far</div><div class="v">${usd(totC)}</div></div><div><div class="l">Kept (closed)</div><div class="v">${usd(totK)}</div></div><div><div class="l">Kept if closed now</div><div class="v ${gain+totK<0?"neg":"pos"}">${usd(gain+totK,1)}</div></div></div>
+    <div class="per">${per(months,mo,mxM,mlab,cm)}</div>
+    <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">Started ${fd(O.start)}. "Kept if closed now" is what you would keep today if every open trade closed at the current price.</div></div>
+   <div class="card"><h3>Open trades <span>${esc(O.acct)} · read ${fd(O.asof)}</span></h3>${(open+exp)||'<div class="muted">No open trades.</div>'}
+    <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">The green or red figure is what you would keep if the trade closed now. Refreshed when you ask.</div></div>
    <div class="card c6"><h3>Next puts to sell <span>on a red day, cash-secured</span></h3>${watch}
     <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">Fidelity Individual has about ${usd(O.put_cash)} of cash. Jan 22 prices from Dec 23. Check the bid before selling, and the earnings date.</div></div>
    <div class="card c6"><h3>Rules</h3><ol class="rules">${O.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>
@@ -355,7 +393,7 @@ function metrics(id,el){if(!V)return[];const a=V.accounts,tot=a.reduce((s,x)=>s+
   if(id==="gains"){const s=lt.slice().sort((x,y)=>x.v-y.v);const n=lt.reduce((t,x)=>t+x.v,0);return[["Lifetime net",usd(n,1),n<0?"neg":"pos"],["Worst",esc(s[0].n)+" · "+k2(s[0].v),"neg"],["Best",esc(s[s.length-1].n)+" · "+k2(s[s.length-1].v),"pos"],["Loss carryover",usd(V.carryover)]]}
   if(id==="debts"){const d=V.debts,b=d.reduce((t,x)=>t+x.bal,0),p=d.reduce((t,x)=>t+x.pay,0);const m=d.find(x=>x.orig);return[["Total owed",usd(b)],["Monthly payments",usd(p)],["Highest rate",d.map(x=>x.rate).sort().pop()],["Mortgage paid",m?Math.round((1-m.bal/m.orig)*100)+"%":"—"]]}
   if(id==="plan"){const n=el.querySelectorAll(".step").length||el.querySelectorAll("ol>li").length;const today=new Date();today.setHours(0,0,0,0);const nx=V.next.find(x=>new Date(x.d+"T23:59")>=today);return[["Steps",n],["Next deadline",nx?new Date(nx.d+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):"—"],["Idle Roth cash",usd(V.cash_in_roths),"neg"],["Margin loan",usd(V.margin),"neg"]]}
-  if(id==="options"&&V.options){const T=V.options.trades,n=T.length,p=T.reduce((t,x)=>t+x.p,0),g=T.reduce((t,x)=>t+x.g,0);return[["Open trades",n],["Collected",usd(p)],["Kept so far",usd(g,1),g<0?"neg":"pos"],["Next expiry",new Date(T.map(x=>x.e).sort()[0]+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})]]}
+  if(id==="options"&&V.options){const O=V.options,A=O.trades.concat(O.closed||[]),p=A.reduce((t,x)=>t+x.p,0),g=O.trades.reduce((t,x)=>t+x.g,0),k=(O.closed||[]).reduce((t,x)=>t+x.kept,0);const dd=Math.max(7,(Date.now()-new Date(O.start+"T12:00"))/864e5);return[["Collected since "+new Date(O.start+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}),usd(p)],["Per week (avg)",usd(p/(dd/7))],["Per month (avg)",usd(p/(dd/30.4))],["Kept if closed now",usd(g+k,1),(g+k)<0?"neg":"pos"]]}
   if(id==="family"){const r=[...el.querySelectorAll("tr")].filter(t=>/total/i.test(t.cells[0]?.textContent||"")&&t.cells.length>=5).pop();if(r){const c=[...r.cells].map(x=>x.textContent.trim());return[["Worth now",c[3]],["Open loss",c[4],"neg"]]}const pt=el.querySelector(".ptotal");if(pt){const v=pt.childNodes[0].textContent,l=(pt.querySelector(".pl")||{}).textContent||"";const sb=[...el.querySelectorAll(".split .sbox")].map(x=>[x.querySelector(".l").textContent,x.querySelector(".v").textContent]);const pl=sb.find(x=>/profit/i.test(x[0]));return[["Worth now",v],["Open loss",l,"neg"]].concat(pl?[["Lifetime profit / loss",pl[1],"neg"]]:[])}return[]}
   return[["Items",el.querySelectorAll("li").length]]}
 const k2=v=>(v<0?"-":"")+"$"+(Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+"k":Math.abs(v));
