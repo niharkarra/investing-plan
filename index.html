@@ -368,7 +368,7 @@ function optionsView(O){
   const cw=mon(today.toISOString().slice(0,10)),cm=today.toISOString().slice(0,7);
   const per=(list,data,mx,lab,cur)=>list.slice().reverse().map(k=>{const d=data[k]||{c:0,n:0,k:0};return `<div class="prow2 ${k===cur?"now":""}"><span class="pl">${lab(k)}</span><div class="pb"><span style="width:${d.c/mx*100}%"></span></div><span class="pv">${usd(d.c)}<small>${d.n} trade${d.n===1?"":"s"}${d.k?" · kept "+usd(d.k):""}</small></span></div>`}).join("");
   const avgW=totC/weeks.length,avgM=totC/months.length;
-  const watch=O.watch.map(w=>`<div class="wrow"><b>${esc(w.s)}</b><div><div>Sell the $${w.k} put</div><div class="os" style="font-size:.8rem;color:var(--mute)">You would own it at $${w.own.toFixed(2)}</div></div><div style="text-align:right"><b class="pos" style="color:var(--up)">+${usd(w.p)}</b><div class="os" style="font-size:.74rem;color:var(--mute)">needs ${usd(w.c)} cash</div></div></div>`).join("");
+  const watch=O.watch.map(w=>`<div class="wrow"><b>${esc(w.s)}</b><div><div>Sell the $${w.k} put · expires ${fd(w.e||"2027-01-22")}</div><div class="os" style="font-size:.8rem;color:var(--mute)">You would own it at $${w.own.toFixed(2)}</div></div><div style="text-align:right"><b class="pos" style="color:var(--up)">+${usd(w.p)}</b><div class="os" style="font-size:.74rem;color:var(--mute)">needs ${usd(w.c)} cash</div></div></div>`).join("");
   return `<div class="opt-sum">
    <div class="sbox"><div class="l">Calls / puts open</div><div class="v">${calls.length} / ${puts.length}</div></div>
    <div class="sbox"><div class="l">Cash held for puts</div><div class="v">${usd(risk)}</div></div></div>
