@@ -232,6 +232,28 @@ section.bare>h2{display:none}
   .sections{grid-template-columns:1fr}
   .mtools{display:flex}
 }
+
+/* Options */
+.opt-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.opt-sum .sbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--sh)}
+.opt-sum .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700}
+.opt-sum .v{font-size:1.4rem;font-weight:800;margin-top:2px}
+.opt-sum .v.pos,.otr .og.pos{color:var(--up)}.opt-sum .v.neg,.otr .og.neg{color:var(--down)}
+.opt-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.opt-grid .card{grid-column:span 12}.opt-grid .c6{grid-column:span 6}
+.otr{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.otr:first-of-type{border-top:0}
+.otr .ot{font-weight:750}.otr .os{font-size:.8rem;color:var(--mute);margin-top:2px}
+.otr .og{font-weight:800;text-align:right}.otr .og small{display:block;font-weight:600;font-size:.72rem;color:var(--mute)}
+.tag2{display:inline-block;font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-right:6px;letter-spacing:.03em}
+.tag2.call{background:#6366f122;color:var(--brand)}.tag2.put{background:#f59e0b24;color:#b45309}
+.otr.soon .dleft{color:var(--down);font-weight:800}
+.wrow{display:grid;grid-template-columns:70px 1fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.wrow:first-of-type{border-top:0}.wrow b{font-size:1rem}
+.rules{margin:0;padding-left:20px;display:grid;gap:8px}
+.ogroup{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:800;margin:14px 0 2px}
+.ogroup:first-of-type{margin-top:0}
+@media(max-width:900px){.opt-grid .c6{grid-column:span 12}}
 </style>
 </head>
 <body>
@@ -269,6 +291,7 @@ const VIEWS=[
   {id:"debts",t:"Debts",i:"⌂",d:"Mortgage, car loan and cards.",s:["s-debt"]},
   {id:"plan",t:"Action plan",i:"✓",d:"What to do before Dec 31, January to April, and every month.",s:["s-3","s-4","s-5"]},
   {id:"protect",t:"Protect",i:"⛨",d:"Insurance, wills and the yearly check-up.",s:["s-6","s-7"]},
+  {id:"options",t:"Options",i:"◇",d:"Covered calls and cash-secured puts: what is open, what it earned and what is next.",s:[]},
   {id:"family",t:"Family",i:"♡",d:"Relatives' accounts, kept apart from the household numbers.",s:["s-family"]}];
 const HALF=new Set(["s-6","s-7","s-8"]);
 const GC={"Retirement":"#6366f1","Taxable":"#f59e0b","Amazon stock":"#06b6d4","Kids":"#10b981"};
@@ -300,12 +323,42 @@ function overview(V,root){
   <div class="card c7"><h3>Coming up</h3><ul class="tl">${up.map(n=>`<li class="${soon(n.d)?'soon':''}"><span class="dt">${fmtD(n.d)}</span><span>${esc(n.t)}</span></li>`).join("")}</ul></div>
   <div class="card c5"><h3>Debts</h3>${V.debts.map(d=>`<div class="debt"><div class="row"><b>${esc(d.n)}</b><span>${usd(d.bal)} · ${d.rate}</span></div>${d.orig?`<div class="prog"><span style="width:${(1-d.bal/d.orig)*100}%"></span></div><div class="muted">${Math.round((1-d.bal/d.orig)*100)}% of ${usd(d.orig)} paid · ends ${d.end}</div>`:`<div class="muted">${usd(d.pay)}/mo · paid off ${d.end}</div>`}</div>`).join("")}</div>
   </div>`}
-const GRAD={accounts:["#0c4a6e","#0369a1","#06b6d4"],gains:["#4c0519","#be123c","#f97316"],debts:["#1e1b4b","#4338ca","#7c3aed"],plan:["#064e3b","#047857","#10b981"],protect:["#1e293b","#334155","#64748b"],family:["#3b0764","#7e22ce","#db2777"],more:["#1e293b","#334155","#64748b"]};
+
+function optionsView(O){
+  const today=new Date();today.setHours(0,0,0,0);
+  const dl=e=>Math.round((new Date(e+"T12:00")-today)/864e5);
+  const fd=e=>new Date(e+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  const T=O.trades.filter(t=>dl(t.e)>=0).sort((a,b)=>a.e.localeCompare(b.e)||a.s.localeCompare(b.s));
+  const row=t=>{const d=dl(t.e),gn=t.g,pct=Math.round(gn/t.p*100);
+    return `<div class="otr ${d<=14?"soon":""}"><div><span class="tag2 ${t.t.toLowerCase()}">${t.t==="Call"?"CALL":"PUT"}</span></div>
+    <div><div class="ot">${esc(t.s)} $${t.k} · ${t.q} contract${t.q>1?"s":""}</div><div class="os">${esc(t.b)}${t.px?" · stock $"+t.px:""}</div><div class="os">Expires ${fd(t.e)} · <span class="dleft">${d} day${d===1?"":"s"} left</span></div></div>
+    <div class="og ${gn<0?"neg":"pos"}">${usd(gn,1)}<small>of ${usd(t.p)} collected (${pct}%)</small></div></div>`};
+  const groups={};T.forEach(t=>(groups[t.e]=groups[t.e]||[]).push(t));
+  const open=Object.keys(groups).sort().map(e=>`<div class="ogroup">Expires ${fd(e)}</div>`+groups[e].map(row).join("")).join("");
+  const prem=T.reduce((s,t)=>s+t.p,0),gain=T.reduce((s,t)=>s+t.g,0);
+  const puts=T.filter(t=>t.t==="Put"),calls=T.filter(t=>t.t==="Call");
+  const risk=puts.reduce((s,t)=>s+t.k*100*t.q,0);
+  const watch=O.watch.map(w=>`<div class="wrow"><b>${esc(w.s)}</b><div><div>Sell the $${w.k} put</div><div class="os" style="font-size:.8rem;color:var(--mute)">You would own it at $${w.own.toFixed(2)}</div></div><div style="text-align:right"><b class="pos" style="color:var(--up)">+${usd(w.p)}</b><div class="os" style="font-size:.74rem;color:var(--mute)">needs ${usd(w.c)} cash</div></div></div>`).join("");
+  return `<div class="opt-sum">
+   <div class="sbox"><div class="l">Open trades</div><div class="v">${T.length}</div></div>
+   <div class="sbox"><div class="l">Collected</div><div class="v">${usd(prem)}</div></div>
+   <div class="sbox"><div class="l">Kept so far</div><div class="v ${gain<0?"neg":"pos"}">${usd(gain,1)}</div></div>
+   <div class="sbox"><div class="l">Calls / puts</div><div class="v">${calls.length} / ${puts.length}</div></div>
+   <div class="sbox"><div class="l">Cash held for puts</div><div class="v">${usd(risk)}</div></div></div>
+  <div class="opt-grid">
+   <div class="card"><h3>Open trades <span>${esc(O.acct)} · read ${fd(O.asof)}</span></h3>${open||'<div class="muted">No open trades.</div>'}
+    <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">"Kept so far" is what you would keep if every option closed now at today's price. Refreshed when you ask.</div></div>
+   <div class="card c6"><h3>Next puts to sell <span>on a red day, cash-secured</span></h3>${watch}
+    <div class="note" style="margin-top:10px;color:var(--mute);font-size:.8rem">Fidelity Individual has about ${usd(O.put_cash)} of cash. Jan 22 prices from Dec 23. Check the bid before selling, and the earnings date.</div></div>
+   <div class="card c6"><h3>Rules</h3><ol class="rules">${O.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>
+  </div>`}
+const GRAD={accounts:["#0c4a6e","#0369a1","#06b6d4"],gains:["#4c0519","#be123c","#f97316"],debts:["#1e1b4b","#4338ca","#7c3aed"],plan:["#064e3b","#047857","#10b981"],protect:["#1e293b","#334155","#64748b"],family:["#3b0764","#7e22ce","#db2777"],options:["#0f172a","#0e7490","#22d3ee"],more:["#1e293b","#334155","#64748b"]};
 function metrics(id,el){if(!V)return[];const a=V.accounts,tot=a.reduce((s,x)=>s+x.v,0),lt=V.lifetime;
   if(id==="accounts"){const big=a.slice().sort((x,y)=>y.v-x.v)[0];return[["Accounts",a.length],["Total",usd(tot)],["Largest",esc(big.n)+" · "+k2(big.v)],["People",[...new Set(a.map(x=>x.o))].length]]}
   if(id==="gains"){const s=lt.slice().sort((x,y)=>x.v-y.v);const n=lt.reduce((t,x)=>t+x.v,0);return[["Lifetime net",usd(n,1),n<0?"neg":"pos"],["Worst",esc(s[0].n)+" · "+k2(s[0].v),"neg"],["Best",esc(s[s.length-1].n)+" · "+k2(s[s.length-1].v),"pos"],["Loss carryover",usd(V.carryover)]]}
   if(id==="debts"){const d=V.debts,b=d.reduce((t,x)=>t+x.bal,0),p=d.reduce((t,x)=>t+x.pay,0);const m=d.find(x=>x.orig);return[["Total owed",usd(b)],["Monthly payments",usd(p)],["Highest rate",d.map(x=>x.rate).sort().pop()],["Mortgage paid",m?Math.round((1-m.bal/m.orig)*100)+"%":"—"]]}
   if(id==="plan"){const n=el.querySelectorAll(".step").length||el.querySelectorAll("ol>li").length;const today=new Date();today.setHours(0,0,0,0);const nx=V.next.find(x=>new Date(x.d+"T23:59")>=today);return[["Steps",n],["Next deadline",nx?new Date(nx.d+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):"—"],["Idle Roth cash",usd(V.cash_in_roths),"neg"],["Margin loan",usd(V.margin),"neg"]]}
+  if(id==="options"&&V.options){const T=V.options.trades,n=T.length,p=T.reduce((t,x)=>t+x.p,0),g=T.reduce((t,x)=>t+x.g,0);return[["Open trades",n],["Collected",usd(p)],["Kept so far",usd(g,1),g<0?"neg":"pos"],["Next expiry",new Date(T.map(x=>x.e).sort()[0]+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})]]}
   if(id==="family"){const r=[...el.querySelectorAll("tr")].filter(t=>/total/i.test(t.cells[0]?.textContent||"")&&t.cells.length>=5).pop();if(r){const c=[...r.cells].map(x=>x.textContent.trim());return[["Worth now",c[3]],["Open loss",c[4],"neg"]]}const pt=el.querySelector(".ptotal");if(pt){const v=pt.childNodes[0].textContent,l=(pt.querySelector(".pl")||{}).textContent||"";const sb=[...el.querySelectorAll(".split .sbox")].map(x=>[x.querySelector(".l").textContent,x.querySelector(".v").textContent]);const pl=sb.find(x=>/profit/i.test(x[0]));return[["Worth now",v],["Open loss",l,"neg"]].concat(pl?[["Lifetime profit / loss",pl[1],"neg"]]:[])}return[]}
   return[["Items",el.querySelectorAll("li").length]]}
 const k2=v=>(v<0?"-":"")+"$"+(Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+"k":Math.abs(v));
@@ -368,9 +421,10 @@ function build(){
   const secs={};ROOT.querySelectorAll("section").forEach(s=>{secs[s.id]=s;s.classList.remove("full");if(HALF.has(s.id))s.classList.add("half");
     s.querySelectorAll("table").forEach(tb=>{if(tb.parentElement.classList.contains("tw"))return;const w=document.createElement("div");w.className="tw";tb.replaceWith(w);w.appendChild(tb)})});
   const used=new Set(),views=[];const out=document.createElement("div");
-  VIEWS.forEach(v=>{const l=v.s.map(id=>secs[id]).filter(Boolean);if(!l.length&&!(v.id==="overview"&&V))return;l.forEach(s=>used.add(s.id));
+  VIEWS.forEach(v=>{const l=v.s.map(id=>secs[id]).filter(Boolean);if(!l.length&&!(v.id==="overview"&&V)&&!(v.id==="options"&&V&&V.options))return;l.forEach(s=>used.add(s.id));
     const el=document.createElement("div");el.className="view";el.id="v-"+v.id;
     if(v.id==="overview"&&V){el.innerHTML=overview(V,ROOT);const rest=l.filter(s=>s.id!=="s-2");if(rest.length){const h=document.createElement("div");h.className="sections";h.style.marginTop="16px";rest.forEach(s=>h.appendChild(s));el.appendChild(h)}}
+    else if(v.id==="options"){el.innerHTML=optionsView(V.options);const b=banner(v,el);if(b)el.prepend(b)}
     else{const g=document.createElement("div");g.className="sections";l.forEach(s=>g.appendChild(s));el.appendChild(g);
       if(v.id==="accounts"&&secs["s-0"])accountCards(secs["s-0"]);
       try{const fx={gains:enhanceGains,debts:enhanceDebts,plan:enhancePlan,protect:enhanceProtect,family:enhanceFamily}[v.id];if(fx)fx(el,secs)}catch(e){console.error(e)}
